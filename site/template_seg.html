@@ -1,8 +1,11 @@
 <title>Seguridad en la Ciudad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cascadia+Code:wght@400;600;700&display=swap">
-<style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.3.0/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.3.0/700.css">
+<style>/* ceer-estetica */
 /* Layout: barra superior fija con controles de unidad; secciones a ancho completo, grilla de 12 col, bordes rectos */
 :root{
   --bg:#07090d; --panel:#0e1219; --panel2:#131926; --line:#1f2734; --line2:#2b3545;
@@ -253,12 +256,87 @@ h2 .tag,.eyebrow{display:none!important}
 @media (max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.promesas,.list,.conc{grid-template-columns:minmax(0,1fr)}.method{columns:1}}
 @media (max-width:520px){.prom .facts{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:22px}.barcell{width:90px;min-width:80px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== CEER: estética de marca (skill ceer-estetica, sección 7). Va al final y pisa lo anterior. ===== */
+:root:not(#ceer),:root:not(#ceer)[data-theme="dark"],:root:not(#ceer)[data-theme="light"]{
+  --bg:#f6f7f9; --panel:#ffffff; --panel2:#f6f7f9; --line:#dfe1e5; --line2:#c4c7ce;
+  --fg:#171a24; --fg2:#5d6069; --muted:#5d6069;
+  --accent:#2840a5; --accent2:#2840a5; --accentbg:rgba(40,64,165,.08);
+  --pos:#138282; --neg:#af3e30; --warn:#915c08;
+  --proj:#d6810c; --proj2:#f2c78f; --hist1:#2840a5; --hist2:#c0d0f9; --hist3:#152461;
+  --m1:#2840a5; --m2:#d6810c; --m3:#138282; --m4:#473a9a; --m5:#9c9ea5; --m6:#3c59c0; --m7:#a7a8df;
+  --i1:#2840a5; --i2:#138282; --i3:#d6810c; --i4:#473a9a; --i5:#152461; --i6:#af3e30; --i7:#9c9ea5;
+  --c1:#2840a5; --c2:#d6810c; --c3:#138282; --c4:#473a9a; --c5:#9c9ea5; --c6:#3c59c0; --c7:#915c08; --c8:#5d6069;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,monospace;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f6f7f9;color:#171a24;font-size:16px;line-height:1.5}
+main{flex:1 0 auto;width:100%;padding-block:0 64px}
+#themebtn{display:none!important}
+.lead,.sub,.prom p,.conc li,.method p,.unitnote,.card .cap,.lupatxt,.eq p,.ctxt{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+/* cabecera */
+.top{background:#fff;border-bottom:1px solid #dfe1e5}
+.topin{min-height:64px;padding-block:0;gap:24px}
+.marca-ceer{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:#171a24;flex-shrink:0}
+.marca-ceer .lg{display:block;width:102px;height:24px}
+.marca-ceer .sp{align-self:center;width:1px;height:24px;background:#dfe1e5}
+.marca-ceer .pr{font:600 20px/1 var(--font);white-space:nowrap}
+.tabs button{font:400 14px var(--font);color:#5d6069;padding:21px 12px 19px;border-bottom:2px solid transparent}
+.tabs button:hover{color:#171a24}
+.tabs button[aria-selected="true"]{color:#171a24;font-weight:600;border-bottom-color:#2840a5}
+.subbar{border-top:1px solid #dfe1e5;background:#fff}
+.seg{border-color:#dfe1e5;background:#fff}
+.seg button{color:#5d6069;border-right-color:#dfe1e5}
+.seg button[aria-pressed="true"]{background:#2840a5;color:#fff}
+select,input[type=search]{background:#fff;border-color:#dfe1e5;color:#171a24}
+/* títulos: Cascadia Code Bold, descriptivos */
+h1{font-family:var(--mono);font-weight:700;font-size:clamp(32px,4vw,44px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal}
+h2{font-family:var(--mono);font-weight:700;font-size:26px;line-height:32px;letter-spacing:0;border-top:0;padding-top:0;margin-bottom:8px}
+.card h3{font-family:var(--mono);font-weight:700;font-size:16px;line-height:22px;letter-spacing:0;border-bottom:0;padding-bottom:0;margin-bottom:2px}
+.prom q{font-family:var(--mono);font-weight:700;font-size:17px;line-height:1.35;letter-spacing:0}
+.lead{font-size:18px;line-height:28px;color:#5d6069;max-width:none}
+.sub{font-size:16px;color:#5d6069}
+/* recuadros blancos, sin bordes grises */
+.card,.prom,.eq,.conc li{background:#fff;border:0}
+.card{padding:24px}
+.card .cap{font-size:14px;color:#5d6069}
+.card .src{font-size:12px;color:#5d6069;margin-top:24px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.card .src::after{content:"";flex-shrink:0;width:38px;height:9px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjkgMTEwIiB3aWR0aD0iNDY5IiBoZWlnaHQ9IjExMCI+PHBhdGggZmlsbD0iIzI4NDBhNSIgZD0iTTYwLjUgMTEwUTMxLjYgMTEwIDE1LjggOTUuOFEwIDgxLjUgMCA1NC44UTAgMjguOCAxNC40IDE0LjRRMjguOCAwIDU1LjUgMFE3MS45IDAgODMuNyA2LjRROTUuNCAxMi44IDEwMC4zIDI0LjVMODAuNyA0MC4xUTc2LjMgMzMuMiA2OS41IDI5LjRRNjIuOCAyNS43IDU0LjcgMjUuN1E0MiAyNS43IDM0LjkgMzNRMjcuNyA0MC4zIDI3LjcgNTMuOFEyNy43IDY4LjcgMzYuOSA3Ni41UTQ2IDg0LjMgNjIuOSA4NC4zUTcwLjEgODQuMyA3Ny4yIDgzLjZRODQuNCA4Mi45IDkxLjIgODEuN0w5NCAxMDdRODUuOSAxMDguOCA3Ny4zIDEwOS40UTY4LjcgMTEwIDYwLjUgMTEwWk0xNTYuNSAxMTBRMTI5IDExMCAxMTQgOTUuOFE5OSA4MS41IDk5IDU0LjhROTkgMjguOCAxMTEuOCAxNC40UTEyNC41IDAgMTQ3LjcgMFExNzAuNCAwIDE4Mi44IDEzLjNRMTk1LjIgMjYuNiAxOTUuMiA1MlExOTUuMiA1OS4yIDE5NC42IDY1LjdIMTE2LjhWNDYuOUgxNjguNlExNjguNiAzNi4yIDE2My4xIDMwLjVRMTU3LjcgMjQuOCAxNDcuOSAyNC44UTEzNy4zIDI0LjggMTMxLjQgMzIuM1ExMjUuNiAzOS45IDEyNS42IDUzLjhRMTI1LjYgNjguOCAxMzQuMiA3Ni42UTE0Mi45IDg0LjQgMTU4LjkgODQuNFExNjYuMSA4NC40IDE3My4xIDgzLjdRMTgwLjEgODIuOSAxODcuNCA4MS42TDE5MCAxMDcuMlExNzkuOCAxMDkgMTcxLjQgMTA5LjVRMTYzIDExMCAxNTYuNSAxMTBaTTI1NS41IDExMFEyMjggMTEwIDIxMyA5NS44UTE5OCA4MS41IDE5OCA1NC44UTE5OCAyOC44IDIxMC44IDE0LjRRMjIzLjUgMCAyNDYuNyAwUTI2OS40IDAgMjgxLjggMTMuM1EyOTQuMiAyNi42IDI5NC4yIDUyUTI5NC4yIDU5LjIgMjkzLjYgNjUuN0gyMTUuOFY0Ni45SDI2Ny42UTI2Ny42IDM2LjIgMjYyLjEgMzAuNVEyNTYuNyAyNC44IDI0Ni45IDI0LjhRMjM2LjMgMjQuOCAyMzAuNCAzMi4zUTIyNC42IDM5LjkgMjI0LjYgNTMuOFEyMjQuNiA2OC44IDIzMy4yIDc2LjZRMjQxLjkgODQuNCAyNTcuOSA4NC40UTI2NS4xIDg0LjQgMjcyLjEgODMuN1EyNzkuMSA4Mi45IDI4Ni40IDgxLjZMMjg5IDEwNy4yUTI3OC44IDEwOSAyNzAuNCAxMDkuNVEyNjIgMTEwIDI1NS41IDExMFpNMzQ1LjggNjIuNCAzMzkuNiAyNS45SDM0OC43UTM1MC4zIDAgMzc1LjggMFEzOTAuOSAwIDM5OSAxMS4xUTQwNyAyMi4yIDQwNyA0My4xSDM4MFEzODAgMzMuNyAzNzYuNiAyOS42UTM3My4xIDI1LjUgMzY1LjUgMjUuNVEzNTUuNiAyNS41IDM1MC43IDM1LjFRMzQ1LjggNDQuNyAzNDUuOCA2Mi40Wk0yOTYuNCAxMDhWODQuOEgzNzAuNlYxMDhaTTMxOC44IDEwOFYySDM0MS44TDM0NS44IDMyLjRWMTA4Wk0zMDAuNCAyNS4yVjJIMzQwLjRMMzQyLjQgMjUuMloiLz48cmVjdCBmaWxsPSIjZDY4MTBjIiB4PSI0MTciIHk9Ijg3IiB3aWR0aD0iNTIiIGhlaWdodD0iMjEiLz48L3N2Zz4=") no-repeat center/contain}
+/* indicadores grandes */
+.kpis{gap:16px;border-top:0;background:transparent}
+.kpi,.kpi:nth-child(odd),.kpi:nth-child(even){background:#fff;border:0;border-top:3px solid #171a24;padding:20px}
+.kpi span{font-size:15px;line-height:22px;color:#5d6069;min-height:44px}
+.kpi b{font-family:var(--mono);font-weight:600;font-size:clamp(24px,2.3vw,30px);line-height:1.2;margin-top:12px}
+.kpi .ksub,.kpi small{font-family:var(--mono);font-size:13px}
+.up{color:#2840a5}.dn{color:#af3e30}
+.pill.ok{color:#138282;border-color:#138282}.pill.mid{color:#915c08;border-color:#915c08}.pill.bad{color:#af3e30;border-color:#af3e30}
+.prom{border-top:3px solid #9c9ea5}
+.prom.ok{border-top-color:#138282}.prom.mid{border-top-color:#d6810c}.prom.bad{border-top-color:#af3e30}
+.eq{border-top:3px solid #171a24}
+.conc li::before{color:#2840a5}
+.minikpis,.tstrip,.pcap,.prom .facts{background:#dfe1e5;border-color:#dfe1e5}
+.minikpis div,.tstrip div,.prom .facts div{background:#f6f7f9}
+.dlbtn{color:#5d6069;border-color:#dfe1e5}
+.dlbtn:hover{color:#2840a5;border-color:#2840a5}
+.playbar button{background:#2840a5;color:#fff}
+tr:hover td{background:#f6f7f9}
+a{color:#2840a5}
+.hero{border-bottom:0}
+/* pie del sitio */
+.banner{background:#2840a5;color:#fff;border-top:0;margin-top:0;flex-shrink:0}
+.bl{flex-direction:row;align-items:baseline;gap:12px}
+.bl .lg{display:block;width:119px;height:28px}
+.bl span{font:400 15px var(--font);color:#fff}
+.social a{color:#c0d0f9;border-color:#3c59c0}
+.social a:hover{color:#fff;border-color:#fff}
+@media (max-width:700px){.marca-ceer .pr{font-size:16px}.tabs button{padding:10px}}
 </style>
 <style>.pagename{font-weight:600;font-size:14px;color:var(--fg);padding:10px 4px}</style>
 <header class="top">
   <div class="topin">
-    <img class="logo d" alt="CEER" src="__LOGO_NEG__">
-    <img class="logo l" alt="CEER" src="__LOGO_POS__">
+    <a class="marca-ceer" href="https://estudiosrenovacion.com/pages/ceer" aria-label="CEER"><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 469 110" width="100%" height="100%" aria-hidden="true"><path fill="#2840a5" d="M60.5 110Q31.6 110 15.8 95.8Q0 81.5 0 54.8Q0 28.8 14.4 14.4Q28.8 0 55.5 0Q71.9 0 83.7 6.4Q95.4 12.8 100.3 24.5L80.7 40.1Q76.3 33.2 69.5 29.4Q62.8 25.7 54.7 25.7Q42 25.7 34.9 33Q27.7 40.3 27.7 53.8Q27.7 68.7 36.9 76.5Q46 84.3 62.9 84.3Q70.1 84.3 77.2 83.6Q84.4 82.9 91.2 81.7L94 107Q85.9 108.8 77.3 109.4Q68.7 110 60.5 110ZM156.5 110Q129 110 114 95.8Q99 81.5 99 54.8Q99 28.8 111.8 14.4Q124.5 0 147.7 0Q170.4 0 182.8 13.3Q195.2 26.6 195.2 52Q195.2 59.2 194.6 65.7H116.8V46.9H168.6Q168.6 36.2 163.1 30.5Q157.7 24.8 147.9 24.8Q137.3 24.8 131.4 32.3Q125.6 39.9 125.6 53.8Q125.6 68.8 134.2 76.6Q142.9 84.4 158.9 84.4Q166.1 84.4 173.1 83.7Q180.1 82.9 187.4 81.6L190 107.2Q179.8 109 171.4 109.5Q163 110 156.5 110ZM255.5 110Q228 110 213 95.8Q198 81.5 198 54.8Q198 28.8 210.8 14.4Q223.5 0 246.7 0Q269.4 0 281.8 13.3Q294.2 26.6 294.2 52Q294.2 59.2 293.6 65.7H215.8V46.9H267.6Q267.6 36.2 262.1 30.5Q256.7 24.8 246.9 24.8Q236.3 24.8 230.4 32.3Q224.6 39.9 224.6 53.8Q224.6 68.8 233.2 76.6Q241.9 84.4 257.9 84.4Q265.1 84.4 272.1 83.7Q279.1 82.9 286.4 81.6L289 107.2Q278.8 109 270.4 109.5Q262 110 255.5 110ZM345.8 62.4 339.6 25.9H348.7Q350.3 0 375.8 0Q390.9 0 399 11.1Q407 22.2 407 43.1H380Q380 33.7 376.6 29.6Q373.1 25.5 365.5 25.5Q355.6 25.5 350.7 35.1Q345.8 44.7 345.8 62.4ZM296.4 108V84.8H370.6V108ZM318.8 108V2H341.8L345.8 32.4V108ZM300.4 25.2V2H340.4L342.4 25.2Z"/><rect fill="#d6810c" x="417" y="87" width="52" height="21"/></svg></span><span class="sp" aria-hidden="true"></span><span class="pr">Seguridad CABA</span></a>
     <nav class="tabs" aria-label="Secciones"><span class="pagename">Seguridad en la Ciudad de Buenos Aires</span></nav>
     <div class="ctrl">
       <div class="hcount" id="hcount" hidden aria-live="off"><span>Gasto 2027 en el tiempo que llevás acá</span><b id="hcount-v">$0</b></div>
@@ -330,7 +408,7 @@ h2 .tag,.eyebrow{display:none!important}
 </main>
 <footer class="banner">
   <div class="bannerin">
-    <div class="bl"><img class="blogo" alt="CEER" src="__LOGO_NEG__"><span>Centro de Estudios Económicos Renovación</span></div>
+    <div class="bl"><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 469 110" width="100%" height="100%" aria-hidden="true"><path fill="#ffffff" d="M60.5 110Q31.6 110 15.8 95.8Q0 81.5 0 54.8Q0 28.8 14.4 14.4Q28.8 0 55.5 0Q71.9 0 83.7 6.4Q95.4 12.8 100.3 24.5L80.7 40.1Q76.3 33.2 69.5 29.4Q62.8 25.7 54.7 25.7Q42 25.7 34.9 33Q27.7 40.3 27.7 53.8Q27.7 68.7 36.9 76.5Q46 84.3 62.9 84.3Q70.1 84.3 77.2 83.6Q84.4 82.9 91.2 81.7L94 107Q85.9 108.8 77.3 109.4Q68.7 110 60.5 110ZM156.5 110Q129 110 114 95.8Q99 81.5 99 54.8Q99 28.8 111.8 14.4Q124.5 0 147.7 0Q170.4 0 182.8 13.3Q195.2 26.6 195.2 52Q195.2 59.2 194.6 65.7H116.8V46.9H168.6Q168.6 36.2 163.1 30.5Q157.7 24.8 147.9 24.8Q137.3 24.8 131.4 32.3Q125.6 39.9 125.6 53.8Q125.6 68.8 134.2 76.6Q142.9 84.4 158.9 84.4Q166.1 84.4 173.1 83.7Q180.1 82.9 187.4 81.6L190 107.2Q179.8 109 171.4 109.5Q163 110 156.5 110ZM255.5 110Q228 110 213 95.8Q198 81.5 198 54.8Q198 28.8 210.8 14.4Q223.5 0 246.7 0Q269.4 0 281.8 13.3Q294.2 26.6 294.2 52Q294.2 59.2 293.6 65.7H215.8V46.9H267.6Q267.6 36.2 262.1 30.5Q256.7 24.8 246.9 24.8Q236.3 24.8 230.4 32.3Q224.6 39.9 224.6 53.8Q224.6 68.8 233.2 76.6Q241.9 84.4 257.9 84.4Q265.1 84.4 272.1 83.7Q279.1 82.9 286.4 81.6L289 107.2Q278.8 109 270.4 109.5Q262 110 255.5 110ZM345.8 62.4 339.6 25.9H348.7Q350.3 0 375.8 0Q390.9 0 399 11.1Q407 22.2 407 43.1H380Q380 33.7 376.6 29.6Q373.1 25.5 365.5 25.5Q355.6 25.5 350.7 35.1Q345.8 44.7 345.8 62.4ZM296.4 108V84.8H370.6V108ZM318.8 108V2H341.8L345.8 32.4V108ZM300.4 25.2V2H340.4L342.4 25.2Z"/><rect fill="#f7ac4d" x="417" y="87" width="52" height="21"/></svg></span><span>Centro de Estudios Económicos Renovación</span></div>
     <nav class="social" aria-label="Redes del CEER">
       <a href="https://www.instagram.com/ceerenovacion/" target="_blank" rel="noopener" aria-label="Instagram del CEER"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a>
       <a href="https://x.com/ceerenovacion" target="_blank" rel="noopener" aria-label="X (Twitter) del CEER"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.7H5.57l11.1 14.5Z"/></svg><span>Twitter / X</span></a>
@@ -339,6 +417,7 @@ h2 .tag,.eyebrow{display:none!important}
   </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>window.CEER_LOGO=Object.assign(new Image(),{src:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjkgMTEwIiB3aWR0aD0iNDY5IiBoZWlnaHQ9IjExMCI+PHBhdGggZmlsbD0iIzI4NDBhNSIgZD0iTTYwLjUgMTEwUTMxLjYgMTEwIDE1LjggOTUuOFEwIDgxLjUgMCA1NC44UTAgMjguOCAxNC40IDE0LjRRMjguOCAwIDU1LjUgMFE3MS45IDAgODMuNyA2LjRROTUuNCAxMi44IDEwMC4zIDI0LjVMODAuNyA0MC4xUTc2LjMgMzMuMiA2OS41IDI5LjRRNjIuOCAyNS43IDU0LjcgMjUuN1E0MiAyNS43IDM0LjkgMzNRMjcuNyA0MC4zIDI3LjcgNTMuOFEyNy43IDY4LjcgMzYuOSA3Ni41UTQ2IDg0LjMgNjIuOSA4NC4zUTcwLjEgODQuMyA3Ny4yIDgzLjZRODQuNCA4Mi45IDkxLjIgODEuN0w5NCAxMDdRODUuOSAxMDguOCA3Ny4zIDEwOS40UTY4LjcgMTEwIDYwLjUgMTEwWk0xNTYuNSAxMTBRMTI5IDExMCAxMTQgOTUuOFE5OSA4MS41IDk5IDU0LjhROTkgMjguOCAxMTEuOCAxNC40UTEyNC41IDAgMTQ3LjcgMFExNzAuNCAwIDE4Mi44IDEzLjNRMTk1LjIgMjYuNiAxOTUuMiA1MlExOTUuMiA1OS4yIDE5NC42IDY1LjdIMTE2LjhWNDYuOUgxNjguNlExNjguNiAzNi4yIDE2My4xIDMwLjVRMTU3LjcgMjQuOCAxNDcuOSAyNC44UTEzNy4zIDI0LjggMTMxLjQgMzIuM1ExMjUuNiAzOS45IDEyNS42IDUzLjhRMTI1LjYgNjguOCAxMzQuMiA3Ni42UTE0Mi45IDg0LjQgMTU4LjkgODQuNFExNjYuMSA4NC40IDE3My4xIDgzLjdRMTgwLjEgODIuOSAxODcuNCA4MS42TDE5MCAxMDcuMlExNzkuOCAxMDkgMTcxLjQgMTA5LjVRMTYzIDExMCAxNTYuNSAxMTBaTTI1NS41IDExMFEyMjggMTEwIDIxMyA5NS44UTE5OCA4MS41IDE5OCA1NC44UTE5OCAyOC44IDIxMC44IDE0LjRRMjIzLjUgMCAyNDYuNyAwUTI2OS40IDAgMjgxLjggMTMuM1EyOTQuMiAyNi42IDI5NC4yIDUyUTI5NC4yIDU5LjIgMjkzLjYgNjUuN0gyMTUuOFY0Ni45SDI2Ny42UTI2Ny42IDM2LjIgMjYyLjEgMzAuNVEyNTYuNyAyNC44IDI0Ni45IDI0LjhRMjM2LjMgMjQuOCAyMzAuNCAzMi4zUTIyNC42IDM5LjkgMjI0LjYgNTMuOFEyMjQuNiA2OC44IDIzMy4yIDc2LjZRMjQxLjkgODQuNCAyNTcuOSA4NC40UTI2NS4xIDg0LjQgMjcyLjEgODMuN1EyNzkuMSA4Mi45IDI4Ni40IDgxLjZMMjg5IDEwNy4yUTI3OC44IDEwOSAyNzAuNCAxMDkuNVEyNjIgMTEwIDI1NS41IDExMFpNMzQ1LjggNjIuNCAzMzkuNiAyNS45SDM0OC43UTM1MC4zIDAgMzc1LjggMFEzOTAuOSAwIDM5OSAxMS4xUTQwNyAyMi4yIDQwNyA0My4xSDM4MFEzODAgMzMuNyAzNzYuNiAyOS42UTM3My4xIDI1LjUgMzY1LjUgMjUuNVEzNTUuNiAyNS41IDM1MC43IDM1LjFRMzQ1LjggNDQuNyAzNDUuOCA2Mi40Wk0yOTYuNCAxMDhWODQuOEgzNzAuNlYxMDhaTTMxOC44IDEwOFYySDM0MS44TDM0NS44IDMyLjRWMTA4Wk0zMDAuNCAyNS4yVjJIMzQwLjRMMzQyLjQgMjUuMloiLz48cmVjdCBmaWxsPSIjZDY4MTBjIiB4PSI0MTciIHk9Ijg3IiB3aWR0aD0iNTIiIGhlaWdodD0iMjEiLz48L3N2Zz4='});</script>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 (function(){
@@ -440,7 +519,7 @@ async function exportPNG(box){
   const H=pad+44+28+tl.length*42+10+cl.length*28+18+CH+26+sl.length*22+8+22+30+pad;
   const out=document.createElement('canvas'); out.width=(W+pad*2)*R; out.height=H*R; const x=out.getContext('2d'); x.scale(R,R);
   x.fillStyle=css('--panel')||'#fff'; x.fillRect(0,0,W+pad*2,H); x.fillStyle=css('--fg'); x.fillRect(0,0,W+pad*2,6);
-  let y=pad; const logo=[...document.querySelectorAll('img.logo')].find(i=>i.offsetParent!==null);
+  let y=pad; const logo=window.CEER_LOGO||(window.CEER_LOGO=Object.assign(new Image(),{src:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjkgMTEwIiB3aWR0aD0iNDY5IiBoZWlnaHQ9IjExMCI+PHBhdGggZmlsbD0iIzI4NDBhNSIgZD0iTTYwLjUgMTEwUTMxLjYgMTEwIDE1LjggOTUuOFEwIDgxLjUgMCA1NC44UTAgMjguOCAxNC40IDE0LjRRMjguOCAwIDU1LjUgMFE3MS45IDAgODMuNyA2LjRROTUuNCAxMi44IDEwMC4zIDI0LjVMODAuNyA0MC4xUTc2LjMgMzMuMiA2OS41IDI5LjRRNjIuOCAyNS43IDU0LjcgMjUuN1E0MiAyNS43IDM0LjkgMzNRMjcuNyA0MC4zIDI3LjcgNTMuOFEyNy43IDY4LjcgMzYuOSA3Ni41UTQ2IDg0LjMgNjIuOSA4NC4zUTcwLjEgODQuMyA3Ny4yIDgzLjZRODQuNCA4Mi45IDkxLjIgODEuN0w5NCAxMDdRODUuOSAxMDguOCA3Ny4zIDEwOS40UTY4LjcgMTEwIDYwLjUgMTEwWk0xNTYuNSAxMTBRMTI5IDExMCAxMTQgOTUuOFE5OSA4MS41IDk5IDU0LjhROTkgMjguOCAxMTEuOCAxNC40UTEyNC41IDAgMTQ3LjcgMFExNzAuNCAwIDE4Mi44IDEzLjNRMTk1LjIgMjYuNiAxOTUuMiA1MlExOTUuMiA1OS4yIDE5NC42IDY1LjdIMTE2LjhWNDYuOUgxNjguNlExNjguNiAzNi4yIDE2My4xIDMwLjVRMTU3LjcgMjQuOCAxNDcuOSAyNC44UTEzNy4zIDI0LjggMTMxLjQgMzIuM1ExMjUuNiAzOS45IDEyNS42IDUzLjhRMTI1LjYgNjguOCAxMzQuMiA3Ni42UTE0Mi45IDg0LjQgMTU4LjkgODQuNFExNjYuMSA4NC40IDE3My4xIDgzLjdRMTgwLjEgODIuOSAxODcuNCA4MS42TDE5MCAxMDcuMlExNzkuOCAxMDkgMTcxLjQgMTA5LjVRMTYzIDExMCAxNTYuNSAxMTBaTTI1NS41IDExMFEyMjggMTEwIDIxMyA5NS44UTE5OCA4MS41IDE5OCA1NC44UTE5OCAyOC44IDIxMC44IDE0LjRRMjIzLjUgMCAyNDYuNyAwUTI2OS40IDAgMjgxLjggMTMuM1EyOTQuMiAyNi42IDI5NC4yIDUyUTI5NC4yIDU5LjIgMjkzLjYgNjUuN0gyMTUuOFY0Ni45SDI2Ny42UTI2Ny42IDM2LjIgMjYyLjEgMzAuNVEyNTYuNyAyNC44IDI0Ni45IDI0LjhRMjM2LjMgMjQuOCAyMzAuNCAzMi4zUTIyNC42IDM5LjkgMjI0LjYgNTMuOFEyMjQuNiA2OC44IDIzMy4yIDc2LjZRMjQxLjkgODQuNCAyNTcuOSA4NC40UTI2NS4xIDg0LjQgMjcyLjEgODMuN1EyNzkuMSA4Mi45IDI4Ni40IDgxLjZMMjg5IDEwNy4yUTI3OC44IDEwOSAyNzAuNCAxMDkuNVEyNjIgMTEwIDI1NS41IDExMFpNMzQ1LjggNjIuNCAzMzkuNiAyNS45SDM0OC43UTM1MC4zIDAgMzc1LjggMFEzOTAuOSAwIDM5OSAxMS4xUTQwNyAyMi4yIDQwNyA0My4xSDM4MFEzODAgMzMuNyAzNzYuNiAyOS42UTM3My4xIDI1LjUgMzY1LjUgMjUuNVEzNTUuNiAyNS41IDM1MC43IDM1LjFRMzQ1LjggNDQuNyAzNDUuOCA2Mi40Wk0yOTYuNCAxMDhWODQuOEgzNzAuNlYxMDhaTTMxOC44IDEwOFYySDM0MS44TDM0NS44IDMyLjRWMTA4Wk0zMDAuNCAyNS4yVjJIMzQwLjRMMzQyLjQgMjUuMloiLz48cmVjdCBmaWxsPSIjZDY4MTBjIiB4PSI0MTciIHk9Ijg3IiB3aWR0aD0iNTIiIGhlaWdodD0iMjEiLz48L3N2Zz4='}));
   if(logo&&logo.naturalWidth){const lh=40, lw=logo.naturalWidth*lh/logo.naturalHeight; x.drawImage(logo,pad,y,lw,lh);}
   x.fillStyle=css('--muted'); x.font='400 16px '+css('--font'); x.textAlign='right'; x.textBaseline='middle'; x.fillText('Centro de Estudios Económicos Renovación',pad+W,y+20); x.textAlign='left'; x.textBaseline='alphabetic';
   y+=40+70; x.fillStyle=css('--fg'); x.font='700 34px '+css('--font'); tl.forEach((l,i)=>{if(i)y+=42; x.fillText(l,pad,y);}); y+=8;

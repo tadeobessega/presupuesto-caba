@@ -14,6 +14,10 @@ Tablero que compara el Proyecto de Presupuesto 2027 de la Ciudad de Buenos Aires
 | `bases/recursos_CABA_CAIF_y_aperturas.xlsx` | Recursos por tipo (CAIF), recaudación mensual por concepto 1997–2026, IIBB por régimen, rubros 2027 y deflactores. |
 | `pipeline/` | Scripts de Python y fuentes crudas (IDECBA, planillas 2027, agregados trimestrales). |
 
+## Estética
+
+Sigue la skill del CEER (sección 7, páginas y tableros): fondo claro, recuadros blancos, títulos en Cascadia Code Bold, textos en Inter, logo `ceer_` en la cabecera con el nombre del producto y pie azul. Las plantillas de `site/` ya la tienen; `pipeline/scripts/estilo_ceer.py` la aplica sobre cualquier HTML generado.
+
 ## Publicar
 
 El sitio se publica en Cloudflare a partir de este repositorio. No hay workflow de GitHub Actions.
@@ -34,5 +38,6 @@ python3 prep.py            # deflactores, CAIF, planillas 2027
 python3 reca.py            # recaudación mensual
 python3 build_data.py      # data/dashboard.json
 python3 build_site.py      # index.html
+python3 estilo_ceer.py ../../index.html ../../seguridad.html   # estética del CEER (si se reconstruye desde plantillas viejas)
 ```
 Los scripts usan rutas de la sesión de trabajo original (`/home/claude/work`); ajustarlas antes de correrlos.
