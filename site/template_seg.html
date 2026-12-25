@@ -331,7 +331,7 @@ a{color:#2840a5}
 .bl span{font:400 15px var(--font);color:#fff}
 .social a{color:#c0d0f9;border-color:#3c59c0}
 .social a:hover{color:#fff;border-color:#fff}
-@media (max-width:700px){.marca-ceer .pr{font-size:16px}.tabs button{padding:10px}}
+@media (max-width:700px){.minikpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.marca-ceer .pr{font-size:16px}.tabs button{padding:10px}}
 </style>
 <style>.pagename{font-weight:600;font-size:14px;color:var(--fg);padding:10px 4px}</style>
 <header class="top">
@@ -440,12 +440,12 @@ const HOY=ipcm['2026-9'];
 function facM(y,m){ if(U==='nom')return 1; const v=ipcm[y+'-'+m]; if(!v) return fac(y); const f=HOY/v; return U==='p27'?f*R27:f;}
 const unitLabel=()=>U==='p27'?'pesos de 2027':U==='hoy'?'pesos de septiembre de 2026':'pesos corrientes';
 // millones -> string
-function fmt(m,dec){ if(m==null||isNaN(m))return '–'; const a=Math.abs(m);
+function fmt(m,dec){ if(m==null||isNaN(m))return '–'; if(m<0) return '−\u2060'+fmt(-m,dec); const a=m;
   if(a>=1e6) return '$'+(m/1e6).toLocaleString('es-AR',{minimumFractionDigits:dec??2,maximumFractionDigits:dec??2})+' billones';
   if(a>=1e3) return '$'+(m/1e3).toLocaleString('es-AR',{maximumFractionDigits:0})+' mil M';
   return '$'+m.toLocaleString('es-AR',{maximumFractionDigits:0})+' M';}
-const pct=(x,d=1)=>(x>0?'+':'')+(x*100).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
-const n1=x=>x.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=(x,d=1)=>{const r=Math.round(x*100*10**d)/10**d; return (r>0?'+':r<0?'−':'')+Math.abs(r).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';};
+const n1=x=>x.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1}).replace('-','−');
 // ---------- CAIF helpers
 const CA={}; D.caif.forEach((c,i)=>{let k=c.concepto; if(CA[k]) k=k+' (gasto)'; CA[k]=c.vals;});
 const YRS=[];for(let y=1995;y<=2025;y++)YRS.push(String(y));
@@ -454,6 +454,11 @@ const cv=(k,y)=>{const v=CA[k]&&CA[k][y]; return v==null?null:v*fac(y==='2027P'?
 // ---------- charts infra
 Chart.defaults.font.family=css('--font')||'Inter';
 const charts={};
+// en pantallas angostas, los nombres largos de las barras horizontales van en varios renglones (si no, el eje los corta por la izquierda)
+const partir=(s,n)=>{const o=[];let l='';String(s).split(' ').forEach(w=>{if(l&&(l+' '+w).length>n){o.push(l);l=w;}else l=l?l+' '+w:w;});if(l)o.push(l);return o;};
+Chart.register({id:'rotulosAngostos',beforeUpdate(ch){const o=ch.config.options,y=o&&o.scales&&o.scales.y; if(!o||o.indexAxis!=='y'||!y||!y.ticks) return; const cb=y.ticks.callback; if(cb&&cb._ang) return;
+  const f=function(v,i,t){const s=cb?cb.call(this,v,i,t):this.getLabelForValue(v); return ch.width<520&&typeof s==='string'&&s.length>20?(p=>p.length>2?[p[0],p[1].replace(/…$/,'')+'…']:p)(partir(s,22)):s;};
+  if(ch.width<520) y.ticks.font=Object.assign({},typeof y.ticks.font==='object'?y.ticks.font:{},{size:10}); f._ang=true; y.ticks.callback=f;}});
 function themeChart(){Chart.defaults.color=css('--muted');Chart.defaults.borderColor=css('--line');}
 themeChart();
 const COL=()=>['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'].map(css);
@@ -469,7 +474,7 @@ const IO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forE
   else { el.classList.add('in'); if(el._onin) el._onin(); } }),{threshold:.18}):null;
 function watch(el){ if(!el) return; if(!IO||RM){ el.classList&&el.classList.add('in'); if(el._onin) el._onin(); return;} IO.observe(el); }
 function countUp(el,to,f,dur=1100){ if(!el) return; if(RM){el.textContent=f(to);return;} const t0=performance.now(); const step=t=>{const k=Math.min(1,(t-t0)/dur); const e=1-Math.pow(1-k,3); el.textContent=f(to*e); if(k<1) requestAnimationFrame(step);}; requestAnimationFrame(step); }
-function mk(id,cfg){ if(charts[id]) charts[id].destroy(); const el=document.getElementById(id); if(!el) return; applyRange(cfg); charts[id]=new Chart(el,cfg); if(!SEEN.has(id)&&IO&&!RM){ IO.unobserve(el); IO.observe(el);} return charts[id];}
+function mk(id,cfg){ if(charts[id]) charts[id].destroy(); const el=document.getElementById(id); if(!el) return; applyRange(cfg); const oy=cfg.options&&cfg.options.scales&&cfg.options.scales.y; if(oy&&cfg.options.indexAxis!=='y'&&oy.ticks&&oy.ticks.maxTicksLimit==null) oy.ticks.maxTicksLimit=5; charts[id]=new Chart(el,cfg); if(!SEEN.has(id)&&IO&&!RM){ IO.unobserve(el); IO.observe(el);} return charts[id];}
 function baseOpts(o={}){return Object.assign({responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
   plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,useBorderRadius:false,color:css('--fg2'),font:{size:12}}},
   tooltip:{backgroundColor:css('--panel2'),titleColor:css('--fg'),bodyColor:css('--fg2'),borderColor:css('--line2'),borderWidth:1,padding:10,cornerRadius:0,
@@ -560,7 +565,7 @@ function seguridad(){
   const ys=Object.keys(dv).map(Number).sort(); const p27=(D.p2027_fun['Seguridad interior']||D.p2027_fun['Seguridad']||0)*fac('2027P'); const gyt=PERIOD==='ytd';
   const yt2=Object.keys(SGG.dev_t2||{}).map(Number).sort();
   const c5=gyt?mk('ch-sg-gasto',{type:'bar',data:{labels:yt2.map(y=>y+' T'+LT),datasets:[{label:'Seguridad',data:yt2.map(y=>SGG.dev_t2[y]*fac(y,LT)),backgroundColor:yt2.map((y,i)=>i===yt2.length-1?H2():H1())}]},options:baseOpts({ytitle:ytBill()})})
-    :mk('ch-sg-gasto',{type:'bar',data:{labels:[...ys.map(String),'2026 Sanc.','2026 Vig.','2027 P'],datasets:[{label:'Seguridad',data:[...ys.map(y=>dv[y]),s26,v26,p27],backgroundColor:[...ys.map(()=>H1()),H2(),H2(),PJ()]}]},options:baseOpts({ytitle:ytBill()})}); c5.options.plugins.legend.display=false; c5.options.scales.x.ticks.autoSkip=false; c5.update();
+    :mk('ch-sg-gasto',{type:'bar',data:{labels:[...ys.map(String),'2026 Sanc.','2026 Vig.','2027 P'],datasets:[{label:'Seguridad',data:[...ys.map(y=>dv[y]),s26,v26,p27],backgroundColor:[...ys.map(()=>H1()),H2(),H2(),PJ()]}]},options:baseOpts({ytitle:ytBill()})}); c5.options.plugins.legend.display=false; c5.options.scales.x.ticks.autoSkip=innerWidth<700; c5.update();
   document.getElementById('sg-gcap').textContent='Función Seguridad (policía, prevención y emergencias), billones de '+unitLabel()+'. '+(gyt?`Acumulado 2T: devengado acumulado al ${LT}.º trimestre de cada año, comparable con 2026.`:'Devengado 2019–2025, sancionado y vigente 2026 y proyecto 2027.');
   const hechos={}; DL.rows.forEach(r=>{hechos[r[0]]=(hechos[r[0]]||0)+r[7];});
   document.getElementById('sg-per').innerHTML='<thead><tr><th>Año</th><th class="n">Gasto</th><th class="n">Hechos</th><th class="n">Por hecho</th></tr></thead><tbody>'+ys.filter(y=>hechos[y]).map(y=>`<tr><td>${y}</td><td class="n">${fmt(dv[y])}</td><td class="n">${Math.round(hechos[y]).toLocaleString('es-AR')}</td><td class="n">$${Math.round(dv[y]*1e6/hechos[y]/1e3).toLocaleString('es-AR')} mil</td></tr>`).join('')+'</tbody>';
